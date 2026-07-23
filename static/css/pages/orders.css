@@ -1,0 +1,780 @@
+/* ==========================================
+   ORDERS PAGE
+========================================== */
+
+.orders-page{
+    padding:35px;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.orders-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.orders-header h2{
+    font-size:30px;
+    font-weight:700;
+    color:#111827;
+}
+
+.orders-header p{
+    color:#6B7280;
+    margin-top:5px;
+}
+
+/* ==========================================
+   ADD BUTTON
+========================================== */
+
+.add-order-btn{
+    background:#2563EB;
+    color:#fff;
+    padding:12px 24px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-order-btn:hover{
+    background:#1D4ED8;
+}
+
+/* ==========================================
+   SEARCH & FILTER
+========================================== */
+
+.filter-bar{
+    background:#fff;
+    border-radius:18px;
+    padding:20px;
+    display:flex;
+    gap:15px;
+    align-items:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.search-order{
+    flex:1;
+    min-width:260px;
+    position:relative;
+}
+
+.search-order input{
+    width:100%;
+    padding-left:45px;
+    height:48px;
+}
+
+.search-order i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#6B7280;
+}
+
+.filter-select{
+    width:180px;
+}
+
+.filter-select select{
+    height:48px;
+}
+/* ==========================================
+   TABLE
+========================================== */
+
+.orders-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    overflow-x:auto;
+
+}
+
+.orders-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.orders-table th{
+
+    background:#F8FAFC;
+
+    padding:18px;
+
+    color:#6B7280;
+
+    font-weight:600;
+
+}
+
+.orders-table td{
+
+    padding:18px;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.orders-table tr{
+
+    transition:.3s;
+
+}
+
+.orders-table tr:hover{
+
+    background:#F9FAFB;
+
+}
+.customer-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.customer-box img{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+.customer-box h6{
+
+    margin:0;
+
+    font-weight:600;
+
+}
+
+.customer-box small{
+
+    color:#6B7280;
+
+}
+.status{
+
+    display:inline-block;
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    background:#FEF3C7;
+
+    color:#B45309;
+
+}
+
+.processing{
+
+    background:#DBEAFE;
+
+    color:#1D4ED8;
+
+}
+
+.shipped{
+
+    background:#E0F2FE;
+
+    color:#0369A1;
+
+}
+
+.delivered{
+
+    background:#DCFCE7;
+
+    color:#15803D;
+
+}
+
+.cancelled{
+
+    background:#FEE2E2;
+
+    color:#B91C1C;
+
+}
+.actions{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.action-btn{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+.view{
+
+    background:#DBEAFE;
+
+    color:#2563EB;
+
+}
+
+.edit{
+
+    background:#FEF3C7;
+
+    color:#D97706;
+
+}
+
+.delete{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+}
+
+.action-btn:hover{
+
+    transform:scale(1.08);
+
+}
+@media(max-width:992px){
+
+    .orders-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .filter-bar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+    .filter-select{
+
+        width:100%;
+
+    }
+
+    .orders-table{
+
+        display:block;
+
+        overflow-x:auto;
+
+    }
+
+}
+/* ==========================================
+   ORDER DETAILS PANEL
+========================================== */
+
+.order-details{
+
+    margin-top:35px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.order-details-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.order-details-header h3{
+
+    font-size:24px;
+
+    font-weight:700;
+
+}
+
+.order-id{
+
+    color:#2563EB;
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+   INFORMATION GRID
+========================================== */
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:25px;
+
+}
+
+.info-card{
+
+    background:#F9FAFB;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:16px;
+
+    padding:22px;
+
+}
+
+.info-card h5{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+.info-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:14px;
+
+}
+
+.info-item span:first-child{
+
+    color:#6B7280;
+
+}
+
+.info-item span:last-child{
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+   PRODUCT LIST
+========================================== */
+
+.product-list{
+
+    margin-top:35px;
+
+}
+
+.product-item{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:16px 0;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.product-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.product-image{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:12px;
+
+    background:#F3F4F6;
+
+    object-fit:cover;
+
+}
+
+.product-name{
+
+    font-weight:600;
+
+}
+
+.product-category{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+.product-price{
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   SHIPPING CARD
+========================================== */
+
+.shipping-card{
+
+    margin-top:35px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.shipping-card h4{
+
+    margin-bottom:25px;
+
+    font-weight:700;
+
+}
+
+.shipping-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.shipping-box{
+
+    background:#F8FAFC;
+
+    padding:20px;
+
+    border-radius:14px;
+
+    border:1px solid #E5E7EB;
+
+}
+
+.shipping-box h6{
+
+    color:#6B7280;
+
+    margin-bottom:10px;
+
+}
+
+.shipping-box p{
+
+    font-weight:600;
+
+}
+
+/* ==========================================
+   TRACKING TIMELINE
+========================================== */
+
+.timeline{
+
+    margin-top:40px;
+
+    position:relative;
+
+    padding-left:35px;
+
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:10px;
+
+    top:0;
+
+    bottom:0;
+
+    width:3px;
+
+    background:#E5E7EB;
+
+}
+
+.timeline-item{
+
+    position:relative;
+
+    margin-bottom:30px;
+
+}
+
+.timeline-dot{
+
+    position:absolute;
+
+    left:-30px;
+
+    top:6px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:#2563EB;
+
+    border:4px solid #DBEAFE;
+
+}
+
+.timeline-title{
+
+    font-weight:600;
+
+}
+
+.timeline-date{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+    margin-top:4px;
+
+}
+
+/* ==========================================
+   INVOICE SUMMARY
+========================================== */
+
+.invoice-card{
+
+    margin-top:35px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.invoice-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:12px 0;
+
+}
+
+.invoice-total{
+
+    border-top:2px dashed #E5E7EB;
+
+    margin-top:20px;
+
+    padding-top:20px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.invoice-actions{
+
+    margin-top:30px;
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+.print-btn{
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+}
+
+.download-btn{
+
+    background:#10B981;
+
+    color:#FFFFFF;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+}
+
+.shipping-btn{
+
+    background:#F59E0B;
+
+    color:#FFFFFF;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+}
+
+.print-btn:hover,
+.download-btn:hover,
+.shipping-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+    .info-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .shipping-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .invoice-actions{
+
+        flex-direction:column;
+
+    }
+
+    .invoice-actions button{
+
+        width:100%;
+
+    }
+
+}

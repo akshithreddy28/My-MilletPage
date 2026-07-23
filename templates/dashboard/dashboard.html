@@ -1,0 +1,293 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Dashboard | MilletMart{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/dashboard.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>MilletMart</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li class="active">
+                <a href="/dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/orders">
+                    <i class="bi bi-bag-fill"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="/sales">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    Sales
+                </a>
+            </li>
+
+            <li>
+                <a href="/tracking">
+                    <i class="bi bi-truck"></i>
+                    Tracking
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="bi bi-gear-fill"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <button class="menu-toggle">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    class="dashboard-search"
+                    placeholder="Search...">
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn">
+
+                    <i class="bi bi-bell"></i>
+
+                </button>
+
+                <div class="profile">
+
+                    <img src="{{ url_for('static', filename='images/profile.jpg') }}"
+                         alt="Profile">
+
+                    <div>
+
+                        <h6>Admin</h6>
+
+                        <small>Administrator</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+
+            <div>
+
+                <h2>Welcome Back 👋</h2>
+
+                <p id="currentTime"></p>
+
+            </div>
+
+        </section>
+
+        <!-- KPI Cards -->
+
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+
+                <h5>Total Orders</h5>
+
+                <h2 data-count="{{ stats.orders }}">
+    {{ stats.orders }}
+</h2>
+
+            </div>
+
+            <div class="kpi-card">
+
+                <h5>Total Revenue</h5>
+
+                <h2>₹ <span data-count="₹{{ stats.revenue }}">0</span></h2>
+
+            </div>
+
+            <div class="kpi-card">
+
+                <h5>Customers</h5>
+
+                <h2 data-count="{{ stats.customers }}">0</h2>
+
+            </div>
+
+            <div class="kpi-card">
+
+                <h5>Pending Orders</h5>
+
+                <h2 data-count="{{ stats.pending }} ">0</h2>
+
+            </div>
+
+        </section>
+
+        <!-- Dashboard Grid -->
+
+        <section class="dashboard-grid">
+
+            <!-- Sales Chart -->
+
+            <div class="chart-card">
+
+                <div class="card-header">
+
+                    <h4>Sales Overview</h4>
+
+                </div>
+
+                <div class="chart-placeholder">
+
+                    Chart.js Graph Here
+
+                </div>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <div class="status-card">
+
+                <h4>Quick Actions</h4>
+
+                <div class="quick-actions">
+
+                    <button class="quick-card">
+                        Add Product
+                    </button>
+
+                    <button class="quick-card">
+                        Generate Order
+                    </button>
+
+                    <button class="quick-card">
+                        View Reports
+                    </button>
+
+                    <button class="quick-card">
+                        Manage Inventory
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Orders -->
+
+        <section class="table-card">
+
+            <div class="card-header">
+
+                <h4>Recent Orders</h4>
+
+                <a href="/orders">View All</a>
+
+            </div>
+
+            <table class="table orders-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order ID</th>
+
+                        <th>Customer</th>
+
+                        <th>Product</th>
+
+                        <th>Amount</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+{% for order in recent_orders %}
+
+<tr>
+
+    <td>{{ order.order_number }}</td>
+
+    <td>{{ order.total_amount }}</td>
+
+    <td>{{ order.payment_method }}</td>
+
+    <td>
+
+        {{ order.order_status }}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/pages/dashboard.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,319 @@
+/* ==========================================
+   SALES PAGE
+========================================== */
+
+.sales-page{
+    padding:35px;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.sales-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.sales-header h2{
+    font-size:30px;
+    font-weight:700;
+    color:#111827;
+}
+
+.sales-header p{
+    color:#6B7280;
+    margin-top:6px;
+}
+
+/* ==========================================
+   EXPORT BUTTON
+========================================== */
+
+.export-btn{
+    background:#2563EB;
+    color:#fff;
+    padding:12px 22px;
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.export-btn:hover{
+    background:#1D4ED8;
+}
+
+/* ==========================================
+   REVENUE CARDS
+========================================== */
+
+.sales-cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:24px;
+    margin-bottom:35px;
+}
+
+.sales-card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.sales-card:hover{
+    transform:translateY(-5px);
+}
+
+.sales-card h6{
+    color:#6B7280;
+    margin-bottom:10px;
+}
+
+.sales-card h2{
+    font-size:32px;
+    font-weight:700;
+}
+
+.sales-card span{
+    color:#10B981;
+    font-size:14px;
+}
+/* ==========================================
+   ANALYTICS
+========================================== */
+
+.analytics-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+.chart-card,
+.summary-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.chart-card h3,
+.summary-card h3{
+
+    margin-bottom:25px;
+
+    font-weight:700;
+
+}
+
+.chart-box{
+
+    height:380px;
+
+}/* ==========================================
+   SUMMARY
+========================================== */
+
+.summary-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:20px;
+
+}
+
+.summary-item span{
+
+    color:#6B7280;
+
+}
+
+.summary-item strong{
+
+    font-size:18px;
+
+}
+/* ==========================================
+   PRODUCTS
+========================================== */
+
+.top-products{
+
+    margin-top:35px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.product{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 0;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.product:last-child{
+
+    border-bottom:none;
+
+}
+
+.product-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.product-image{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:12px;
+
+    background:#F3F4F6;
+
+}
+
+.product-name{
+
+    font-weight:600;
+
+}
+
+.product-category{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+.product-sales{
+
+    font-weight:700;
+
+    color:#2563EB;
+
+}/* ==========================================
+   SALES TABLE
+========================================== */
+
+.sales-table-card{
+
+    margin-top:35px;
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    overflow-x:auto;
+
+}
+
+.sales-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.sales-table th{
+
+    background:#F8FAFC;
+
+    padding:16px;
+
+    color:#6B7280;
+
+}
+
+.sales-table td{
+
+    padding:16px;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.sales-table tr:hover{
+
+    background:#F9FAFB;
+
+}
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+    .sales-cards{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:992px){
+
+    .analytics-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .sales-cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .sales-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+}

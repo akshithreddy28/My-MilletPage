@@ -1,0 +1,339 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Tracking | MilletMart{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/tracking.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <h2>MilletMart</h2>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+
+                <a href="/dashboard">
+
+                    <i class="bi bi-grid-fill"></i>
+
+                    Dashboard
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/orders">
+
+                    <i class="bi bi-bag-fill"></i>
+
+                    Orders
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/sales">
+
+                    <i class="bi bi-graph-up-arrow"></i>
+
+                    Sales
+
+                </a>
+
+            </li>
+
+            <li class="active">
+
+                <a href="/tracking">
+
+                    <i class="bi bi-truck"></i>
+
+                    Tracking
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="/settings">
+
+                    <i class="bi bi-gear-fill"></i>
+
+                    Settings
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <div class="tracking-header">
+
+            <div>
+
+                <h2>Shipment Tracking</h2>
+
+                <p>Track and manage all customer shipments</p>
+
+            </div>
+
+            <button id="refreshTracking"
+                    class="btn btn-primary">
+
+                Refresh
+
+            </button>
+
+        </div>
+
+        <!-- Search & Filter -->
+
+        <div class="tracking-toolbar">
+
+            <input
+                type="text"
+                id="trackingSearch"
+                class="form-control"
+                placeholder="Search Tracking ID, Order ID or Customer">
+
+            <select
+                id="courierFilter"
+                class="form-select">
+
+                <option value="all">All Couriers</option>
+                <option value="delhivery">Delhivery</option>
+                <option value="bluedart">Blue Dart</option>
+                <option value="xpressbees">XpressBees</option>
+                <option value="indiapost">India Post</option>
+
+            </select>
+
+        </div>
+
+        <!-- Tracking Table -->
+
+        <div class="table-card">
+
+            <table class="table tracking-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Tracking ID</th>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Courier</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr data-courier="delhivery">
+
+                        <td>TRK100001</td>
+                        <td>#1001</td>
+                        <td>Rahul Sharma</td>
+                        <td>Delhivery</td>
+
+                        <td>
+
+                            <span class="badge bg-warning">
+
+                                In Transit
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="btn btn-info btn-sm"
+                                onclick="viewShipment('TRK100001')">
+
+                                View
+
+                            </button>
+
+                            <button
+                                class="btn btn-success btn-sm"
+                                onclick="generateLabel('TRK100001')">
+
+                                Label
+
+                            </button>
+
+                            <button
+                                class="btn btn-primary btn-sm"
+                                onclick="downloadLabel('TRK100001')">
+
+                                Download
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-courier="bluedart">
+
+                        <td>TRK100002</td>
+                        <td>#1002</td>
+                        <td>Priya Reddy</td>
+                        <td>Blue Dart</td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                Delivered
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="btn btn-info btn-sm"
+                                onclick="viewShipment('TRK100002')">
+
+                                View
+
+                            </button>
+
+                            <button
+                                class="btn btn-success btn-sm"
+                                onclick="generateLabel('TRK100002')">
+
+                                Label
+
+                            </button>
+
+                            <button
+                                class="btn btn-primary btn-sm"
+                                onclick="downloadLabel('TRK100002')">
+
+                                Download
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    <tr data-courier="xpressbees">
+
+                        <td>TRK100003</td>
+                        <td>#1003</td>
+                        <td>Arjun Kumar</td>
+                        <td>XpressBees</td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                Shipped
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <button
+                                class="btn btn-info btn-sm"
+                                onclick="viewShipment('TRK100003')">
+
+                                View
+
+                            </button>
+
+                            <button
+                                class="btn btn-success btn-sm"
+                                onclick="generateLabel('TRK100003')">
+
+                                Label
+
+                            </button>
+
+                            <button
+                                class="btn btn-primary btn-sm"
+                                onclick="downloadLabel('TRK100003')">
+
+                                Download
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Shipment Timeline -->
+
+        <div class="timeline-card mt-4">
+
+            <h4>Latest Shipment Timeline</h4>
+
+            <ul class="timeline">
+
+                <li>✔ Order Confirmed</li>
+                <li>✔ Packed</li>
+                <li>✔ Shipped</li>
+                <li>🚚 Out for Delivery</li>
+                <li>📦 Delivered</li>
+
+            </ul>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/pages/tracking.js') }}"></script>
+
+{% endblock %}

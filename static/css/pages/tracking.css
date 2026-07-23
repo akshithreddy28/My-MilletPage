@@ -1,0 +1,389 @@
+/* ==========================================
+   TRACKING PAGE
+========================================== */
+
+.tracking-page{
+    padding:35px;
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.tracking-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.tracking-header h2{
+    font-size:30px;
+    font-weight:700;
+    color:#111827;
+}
+
+.tracking-header p{
+    color:#6B7280;
+    margin-top:5px;
+}
+/* ==========================================
+   TRACK SEARCH
+========================================== */
+
+.track-search{
+
+    background:#FFFFFF;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    display:flex;
+
+    gap:15px;
+
+    align-items:center;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    margin-bottom:35px;
+
+}
+
+.track-search input{
+
+    flex:1;
+
+    height:50px;
+
+}
+
+.track-btn{
+
+    background:#2563EB;
+
+    color:white;
+
+    padding:12px 24px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+/* ==========================================
+   PROGRESS CARD
+========================================== */
+
+.progress-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.progress-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:30px;
+
+}
+
+.progress-header h3{
+
+    font-weight:700;
+
+}
+
+/* Progress */
+
+.progress-line{
+
+    position:relative;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:40px;
+
+}
+
+.progress-line::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:18px;
+
+    left:0;
+
+    right:0;
+
+    height:4px;
+
+    background:#E5E7EB;
+
+}
+
+.step{
+
+    position:relative;
+
+    text-align:center;
+
+    flex:1;
+
+}
+
+.step-circle{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:#D1D5DB;
+
+    color:#FFFFFF;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.step.active .step-circle{
+
+    background:#2563EB;
+
+}
+
+.step h6{
+
+    margin-top:15px;
+
+    font-weight:600;
+
+}
+
+.step p{
+
+    font-size:13px;
+
+    color:#6B7280;
+
+}
+/* ==========================================
+   COURIER CARD
+========================================== */
+
+.courier-card{
+
+    margin-top:35px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.courier-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.courier-box{
+
+    background:#F8FAFC;
+
+    padding:20px;
+
+    border-radius:14px;
+
+}
+
+.courier-box h6{
+
+    color:#6B7280;
+
+    margin-bottom:10px;
+
+}
+
+.courier-box p{
+
+    font-weight:600;
+
+}
+/* ==========================================
+   TRACKING TIMELINE
+========================================== */
+
+.tracking-timeline{
+
+    margin-top:35px;
+
+}
+
+.timeline-item{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-bottom:25px;
+
+}
+
+.timeline-icon{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:#2563EB;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.timeline-content{
+
+    flex:1;
+
+}
+
+.timeline-content h5{
+
+    font-weight:600;
+
+}
+
+.timeline-content small{
+
+    color:#6B7280;
+
+}
+/* ==========================================
+   MAP CARD
+========================================== */
+
+.map-card{
+
+    margin-top:35px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.map-placeholder{
+
+    height:350px;
+
+    background:#EEF2FF;
+
+    border-radius:16px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#6B7280;
+
+    font-size:18px;
+
+}
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+    .courier-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .track-search{
+
+        flex-direction:column;
+
+    }
+
+    .track-btn{
+
+        width:100%;
+
+    }
+
+    .courier-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .progress-line{
+
+        flex-direction:column;
+        gap:30px;
+    }
+
+    .progress-line::before{
+
+        display:none;
+
+    }
+
+}

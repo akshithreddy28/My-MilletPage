@@ -1,0 +1,115 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Admin Login | MilletMart{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/login.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="login-page">
+
+    <div class="login-left">
+
+        <div class="brand">
+
+            <h1>MilletMart</h1>
+
+            <p>Admin Portal</p>
+
+            <span>
+                Manage products, orders, sales, tracking, customers and
+                analytics from one centralized dashboard.
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="login-right">
+
+        <div class="login-card">
+
+            <h2>Welcome Back 👋</h2>
+
+            <p>Please login to continue</p>
+
+            <form action="/login" method="POST">
+
+                <div class="mb-3">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        name="password"
+                        placeholder="Enter your password"
+                        required>
+
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="remember">
+
+                        <label class="form-check-label"
+                               for="remember">
+
+                            Remember Me
+
+                        </label>
+
+                    </div>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100">
+
+                    Login
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/pages/login.js') }}"></script>
+
+{% endblock %}

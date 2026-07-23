@@ -1,0 +1,1038 @@
+/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+    background:#F8FAFC;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    width:260px;
+    background:#FFFFFF;
+    border-right:1px solid #E5E7EB;
+    display:flex;
+    flex-direction:column;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    z-index:1000;
+}
+
+.logo{
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:1px solid #E5E7EB;
+}
+
+.logo h3{
+    color:#2563EB;
+    font-size:24px;
+    font-weight:700;
+}
+
+.sidebar ul{
+    padding:20px 15px;
+}
+
+.sidebar li{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.3s;
+    color:#374151;
+    font-weight:500;
+}
+
+.sidebar li i{
+    width:20px;
+    text-align:center;
+}
+
+.sidebar li:hover{
+    background:#EFF6FF;
+    color:#2563EB;
+}
+
+.sidebar li.active{
+    background:#2563EB;
+    color:#FFFFFF;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content{
+    flex:1;
+    margin-left:260px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar{
+    height:80px;
+    background:#FFFFFF;
+    border-bottom:1px solid #E5E7EB;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 35px;
+}
+
+/* Search */
+
+.search{
+    width:420px;
+    height:48px;
+    background:#F3F4F6;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+}
+
+.search i{
+    color:#6B7280;
+}
+
+.search input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    margin-left:12px;
+    box-shadow:none;
+}
+
+/* Right */
+
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.icon-btn{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#F3F4F6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.3s;
+}
+
+.icon-btn:hover{
+    background:#2563EB;
+    color:#FFFFFF;
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile small{
+    color:#6B7280;
+}
+
+/* ==========================================
+   WELCOME SECTION
+========================================== */
+
+.welcome{
+    padding:35px;
+}
+
+.welcome h2{
+    font-size:32px;
+    font-weight:700;
+    color:#111827;
+}
+
+.welcome p{
+    margin-top:8px;
+    color:#6B7280;
+    font-size:16px;
+}/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
+
+.dashboard{
+    display:flex;
+    min-height:100vh;
+    background:#F8FAFC;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+    width:260px;
+    background:#FFFFFF;
+    border-right:1px solid #E5E7EB;
+    display:flex;
+    flex-direction:column;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    z-index:1000;
+}
+
+.logo{
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:1px solid #E5E7EB;
+}
+
+.logo h3{
+    color:#2563EB;
+    font-size:24px;
+    font-weight:700;
+}
+
+.sidebar ul{
+    padding:20px 15px;
+}
+
+.sidebar li{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:14px 18px;
+    margin-bottom:10px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.3s;
+    color:#374151;
+    font-weight:500;
+}
+
+.sidebar li i{
+    width:20px;
+    text-align:center;
+}
+
+.sidebar li:hover{
+    background:#EFF6FF;
+    color:#2563EB;
+}
+
+.sidebar li.active{
+    background:#2563EB;
+    color:#FFFFFF;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content{
+    flex:1;
+    margin-left:260px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar{
+    height:80px;
+    background:#FFFFFF;
+    border-bottom:1px solid #E5E7EB;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 35px;
+}
+
+/* Search */
+
+.search{
+    width:420px;
+    height:48px;
+    background:#F3F4F6;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    padding:0 18px;
+}
+
+.search i{
+    color:#6B7280;
+}
+
+.search input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:transparent;
+    margin-left:12px;
+    box-shadow:none;
+}
+
+/* Right */
+
+.top-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.icon-btn{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#F3F4F6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.3s;
+}
+
+.icon-btn:hover{
+    background:#2563EB;
+    color:#FFFFFF;
+}
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile strong{
+    display:block;
+    font-size:15px;
+}
+
+.profile small{
+    color:#6B7280;
+}
+
+/* ==========================================
+   WELCOME SECTION
+========================================== */
+
+.welcome{
+    padding:35px;
+}
+
+.welcome h2{
+    font-size:32px;
+    font-weight:700;
+    color:#111827;
+}
+
+.welcome p{
+    margin-top:8px;
+    color:#6B7280;
+    font-size:16px;
+}
+/* ==========================================
+   DASHBOARD CONTENT
+========================================== */
+
+.dashboard-content{
+    padding:35px;
+}
+
+/* ==========================================
+   KPI GRID
+========================================== */
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:30px;
+}
+
+/* ==========================================
+   KPI CARD
+========================================== */
+
+.kpi-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:24px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+/* ==========================================
+   KPI TEXT
+========================================== */
+
+.kpi-info h6{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    margin-bottom:10px;
+
+}
+
+.kpi-info h2{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:#111827;
+
+}
+
+.kpi-info p{
+
+    margin-top:10px;
+
+    font-size:14px;
+
+    color:#10B981;
+
+}
+
+/* ==========================================
+   KPI ICON
+========================================== */
+
+.kpi-icon{
+
+    width:70px;
+
+    height:70px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    color:#FFFFFF;
+
+}
+
+/* Different Icon Colors */
+
+.orders-icon{
+
+    background:#2563EB;
+
+}
+
+.revenue-icon{
+
+    background:#10B981;
+
+}
+
+.pending-icon{
+
+    background:#F59E0B;
+
+}
+
+.delivery-icon{
+
+    background:#8B5CF6;
+
+}
+
+/* ==========================================
+   CHART + TABLE SPACING
+========================================== */
+
+.section-space{
+
+    margin-top:35px;
+
+}
+
+/* ==========================================
+   CARD TITLE
+========================================== */
+
+.card-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+    color:#111827;
+
+}
+
+/* ==========================================
+   CARD SUBTITLE
+========================================== */
+
+.card-subtitle{
+
+    color:#6B7280;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+    .kpi-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .dashboard-content{
+
+        padding:20px;
+
+    }
+
+    .kpi-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .kpi-card{
+
+        padding:20px;
+
+    }
+
+}
+/* ==========================================
+   DASHBOARD GRID
+========================================== */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+
+    margin-top:35px;
+
+}
+
+/* ==========================================
+   CHART CARD
+========================================== */
+
+.chart-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.chart-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.chart-header h3{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.chart-header select{
+
+    width:150px;
+
+    height:42px;
+
+}
+
+.chart-container{
+
+    width:100%;
+
+    height:350px;
+
+}
+
+/* ==========================================
+   STATUS CARD
+========================================== */
+
+.status-card{
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.status-card h3{
+
+    margin-bottom:25px;
+
+    font-weight:700;
+
+}
+
+.status-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+.status-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.status-dot{
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+}
+
+.blue{
+
+    background:#2563EB;
+
+}
+
+.green{
+
+    background:#10B981;
+
+}
+
+.orange{
+
+    background:#F59E0B;
+
+}
+
+.red{
+
+    background:#EF4444;
+
+}
+
+.status-percent{
+
+    font-weight:700;
+
+}
+
+/* ==========================================
+   RECENT ORDERS
+========================================== */
+
+.orders-section{
+
+    margin-top:35px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+}
+
+.orders-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.orders-header h3{
+
+    font-weight:700;
+
+}
+
+.orders-header button{
+
+    background:#2563EB;
+
+    color:#FFFFFF;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+}
+
+/* ==========================================
+   TABLE
+========================================== */
+
+.orders-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.orders-table th{
+
+    text-align:left;
+
+    padding:16px;
+
+    background:#F8FAFC;
+
+    color:#6B7280;
+
+}
+
+.orders-table td{
+
+    padding:16px;
+
+    border-bottom:1px solid #E5E7EB;
+
+}
+
+.orders-table tr:hover{
+
+    background:#F9FAFB;
+
+}
+
+/* ==========================================
+   CUSTOMER
+========================================== */
+
+.customer{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.customer img{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+}
+
+.customer h6{
+
+    margin:0;
+
+    font-weight:600;
+
+}
+
+.customer small{
+
+    color:#6B7280;
+
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.action-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.action-btn{
+
+    width:38px;
+
+    height:38px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:10px;
+
+    transition:.3s;
+
+}
+
+.view-btn{
+
+    background:#DBEAFE;
+
+    color:#2563EB;
+
+}
+
+.edit-btn{
+
+    background:#FEF3C7;
+
+    color:#D97706;
+
+}
+
+.delete-btn{
+
+    background:#FEE2E2;
+
+    color:#DC2626;
+
+}
+
+.action-btn:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================
+   QUICK ACTIONS
+========================================== */
+
+.quick-actions{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+}
+
+.quick-card{
+
+    background:#FFFFFF;
+
+    border-radius:18px;
+
+    padding:24px;
+
+    text-align:center;
+
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+.quick-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+.quick-card i{
+
+    font-size:34px;
+
+    color:#2563EB;
+
+    margin-bottom:15px;
+
+}
+
+.quick-card h5{
+
+    font-weight:600;
+
+    margin-bottom:6px;
+
+}
+
+.quick-card p{
+
+    font-size:14px;
+
+    color:#6B7280;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .quick-actions{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .orders-table{
+
+        display:block;
+
+        overflow-x:auto;
+
+    }
+
+    .quick-actions{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

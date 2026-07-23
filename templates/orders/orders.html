@@ -1,0 +1,271 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Orders | MilletMart{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/pages/orders.css') }}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>MilletMart</h2>
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="/dashboard">
+                    <i class="bi bi-grid-fill"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/orders">
+                    <i class="bi bi-bag-fill"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="/sales">
+                    <i class="bi bi-graph-up-arrow"></i>
+                    Sales
+                </a>
+            </li>
+
+            <li>
+                <a href="/tracking">
+                    <i class="bi bi-truck"></i>
+                    Tracking
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="bi bi-gear-fill"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <div class="orders-header">
+
+            <div>
+
+                <h2>Orders Management</h2>
+
+                <p>Manage all customer orders</p>
+
+            </div>
+
+            <button id="refreshOrders"
+                    class="btn btn-primary">
+
+                Refresh Orders
+
+            </button>
+
+        </div>
+
+        <!-- Filters -->
+
+        <div class="orders-toolbar">
+
+            <input
+                id="orderSearch"
+                type="text"
+                class="form-control"
+                placeholder="Search orders...">
+
+            <select
+                id="statusFilter"
+                class="form-select">
+
+                <option value="all">All Orders</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+
+            </select>
+
+        </div>
+
+        <!-- Orders Table -->
+
+        <div class="table-card">
+
+            <table class="table orders-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            <input
+                                type="checkbox"
+                                onclick="toggleSelectAll(this)">
+                        </th>
+
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+{% for order in orders %}
+
+<tr data-status="{{ order.order_status }}">
+
+    <td>
+
+        <input
+            class="order-checkbox"
+            type="checkbox">
+
+    </td>
+
+    <td>{{ order.order_number }}</td>
+
+    <td>{{ order.customers.full_name }}</td>
+
+    <td>Millet Product</td>
+
+    <td>₹{{ order.total_amount }}</td>
+
+    <td>
+
+        <select
+            class="status-select"
+            data-id="{{ order.id }}">
+
+            <option
+                {% if order.order_status=="Processing" %}selected{% endif %}>
+                Processing
+            </option>
+
+            <option
+                {% if order.order_status=="Shipped" %}selected{% endif %}>
+                Shipped
+            </option>
+
+            <option
+                {% if order.order_status=="Delivered" %}selected{% endif %}>
+                Delivered
+            </option>
+
+            <option
+                {% if order.order_status=="Cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+
+        </select>
+
+    </td>
+
+    <td>
+
+        <button
+            class="btn btn-info btn-sm view-order"
+            data-id="{{ order.id }}">
+
+            View
+
+        </button>
+
+        <button
+            class="btn btn-warning btn-sm edit-order"
+            data-id="{{ order.id }}">
+
+            Edit
+
+        </button>
+
+        <button
+            class="btn btn-danger btn-sm delete-order"
+            data-id="{{ order.id }}">
+
+            Delete
+
+        </button>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Bulk Actions -->
+
+        <div class="d-flex gap-2 mt-4">
+
+            <button
+                class="btn btn-danger"
+                onclick="bulkDelete()">
+
+                Delete Selected
+
+            </button>
+
+            <button
+                class="btn btn-success"
+                onclick="bulkStatus('Delivered')">
+
+                Mark Delivered
+
+            </button>
+
+            <button
+                class="btn btn-primary"
+                onclick="exportOrders()">
+
+                Export Orders
+
+            </button>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{{ url_for('static', filename='js/pages/orders.js') }}"></script>
+
+{% endblock %}
