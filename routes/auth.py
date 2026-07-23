@@ -103,12 +103,3 @@ def logout():
     return redirect(
         url_for("auth.login_page")
     )
-from flask import session
-
-
-@auth_bp.route("/logout")
-def logout():
-
-    session.clear()
-
-    return redirect("/")
